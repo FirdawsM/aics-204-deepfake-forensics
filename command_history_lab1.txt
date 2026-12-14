@@ -1,0 +1,116 @@
+    1  exit
+    2  sudo reboot
+    3  caler
+    4  clear
+    5  ip -br address
+    6  sudo apt update && sudo apt upgrade -y 
+    7  sudo systemctl status ssh --no-pager
+    8  sudo systemctl enable --now ssh
+    9  sudo systemctl is-active ssh
+   10  ss -ltn | grep :22
+   11  sudo lvextend -r -1 +100%FREE /dev/ubuntu-vg/ubuntu-lv
+   12  sudo lvextend -r -l +100%FREE /dev/ubuntu-vg/ubuntu-lv
+   13  clear
+   14  ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   15  sudo reboot
+   16  ip -br address
+   17  clear
+   18  ls
+   19  ls -a
+   20  unzip -o ~/ICDFA_AICS203_Practical_Laboratory_Assessment_Brief.zip -d ~/AICS203_Lab
+   21  cd AICS203_Lab
+   22  clear
+   23  ss -ltn | grep 8765
+   24  hostnamectl
+   25  exit
+   26  clear
+   27  ls
+   28  mkdir -p ~/AICS203_Lab
+   29  unzip -o ~/ICDFA_AICS203_Practical_Laboratory_Assessment_Brief.zip -d ~/AICS203_Lab
+   30  ls
+   31  unzip -o ~/ICDFA_AICS203_Practical_Laboratory_Assessment_Brief.zip -d ~/AICS203_Lab
+   32  sudo apt install unzip
+   33  clear
+   34  ls
+   35  cd AICS203_Lab
+   36  ls
+   37  python3 server/test_engine.py
+   38  ls -a
+   39  unzip -o ~/ICDFA_AICS203_Practical_Laboratory_Assessment_Brief.zip -d ~/AICS203_Lab
+   40  ls
+   41  python3 server/test_engine.py
+   42  clear
+   43  curl -s http://127.0.0.1:8765/health
+   44  python3 server/test_engine.py
+   45  clear
+   46  python3 server/app.py
+   47  exit
+   48  clear
+   49  sudo hostnamectl set-hostname aics204-server
+   50  sudo sed -i 's/aics203-server/aics204-server/g' /etc/hosts
+   51  hostnamectl
+   52  exit
+   53  reboot
+   54  clear
+   55  scp ~/Downloads/casefiles.zip kali@192.168.56.101:~/
+   56  ls
+   57  scp casefiles.zip student@192.168.56.104:~/
+   58  clear
+   59  pkill -f server/app.py
+   60  ss -ltn | grep 8765
+   61  ls
+   62  scp casefiles.zip student@192.168.56.104:~/
+   63  ls
+   64  ls ~/Downloads | grep -i -E "casefiles|204"
+   65  scp ~/Downloads/casefiles.zip student@192.168.56.104:~/
+   66  ls
+   67  mkdir -p ~/AICS204_Lab
+   68  unzip casefiles.zip -d ~/AICS204_Lab
+   69  ls ~/AICS204_Lab
+   70  mkdir -p ~/old_203 && mv AICS203_Lab ICDFA_AICS203_* screenshots.zip ~/old_203/
+   71  ls
+   72  clear
+   73  ls
+   74  unzip casefiles.zip -d ~/AICS204_Lab
+   75  ls ~/AICS204_Lab
+   76  clear
+   77  cd ~/AICS204_Lab
+   78  ls
+   79  date -u
+   80  sha256sum ~/casefiles.zip
+   81  sha256sum casefiles/* | tee ~/baseline_hashes.txt
+   82  sudo apt update
+   83  clear
+   84  date -u
+   85  sha256sum ~/casefiles.zip\
+   86  clear
+   87  date -u
+   88  sha256sum ~/casefiles.zip
+   89  sudo apt update
+   90  sudo apt install -y openssh-server python3 python3-venv python3-pip ffmpeg unzip libimage-exiftool-perl
+   91  clear
+   92  sudo dpkg --configure -a
+   93  sudo apt install -y openssh-server python3 python3-venv python3-pip ffmpeg unzip libimage-exiftool-perl
+   94  clear
+   95  sudo apt install -y python3-pip ffmpeg unzip libimage-exiftool-perl
+   96  clear
+   97  ffmpeg -version
+   98  clear
+   99  exiftool -ver
+  100  cd ~/AICS204_Lab
+  101  clear
+  102  python3 -m venv .venv
+  103  source .venv/bin/activate
+  104  pip install -r requirements.txt
+  105  clear
+  106  script -a lab1_session.log
+  107  clear
+  108  cp worksheets/Chain_of_Custody.csv worksheets/Chain_of_Custody.orig
+  109  head -1 worksheets/Chain_of_Custody.orig > worksheets/Chain_of_Custody.csv
+  110  echo 'AICS204-CASE01,E00,2026-12-11 12:38 WAT,student,Received ZIP by scp and hashed,Kali workstation,~/casefiles.zip,73caa4f1c5e301cdb1a327ef2c0e2d2bf5028fcc200666fce9345d13a9800561,Original ZIP kept unchanged' >> worksheets/Chain_of_Custody.csv
+  111  i=0
+  112  while IFS=, read f h b; do i=$((i+1)); printf 'AICS204-CASE01,E%02d,2026-12-14 11:03 WAT,student,Hashed and verified against manifest,~/casefiles.zip,~/AICS204_Lab/casefiles/%s,%s,%s bytes\n' $i "$f" "$h" "$b" >> worksheets/Chain_of_Custody.csv; done < <(tail -n +2 results/hash_inventory.csv)
+  113  cut -c1-110 worksheets/Chain_of_Custody.csv
+  114  clear
+  115  python labtools/status_server.py
+  116  history > command_history_lab1.txt
