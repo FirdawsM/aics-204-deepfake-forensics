@@ -1,0 +1,36 @@
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+authorized_keys
+known_hosts
+
+# Logs and command history
+.bash_history
+.zsh_history
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+.DS_Store
+
+# Local development
+.vscode/
+.idea/
+

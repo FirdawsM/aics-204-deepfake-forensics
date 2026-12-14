@@ -1,0 +1,69 @@
+# Screenshots index
+
+Screenshots are grouped by lab and numbered in the order I took them. Times are Nairobi time (WAT), from the original file names.
+
+| File | Original screenshot |
+|---|---|
+| 1_lab1_setup_and_access/01_server_console_login_ubuntu_24_04_5.png | 2026-12-11_12-20-26 |
+| 1_lab1_setup_and_access/02_ssh_from_kali_to_server_welcome.png | 2026-12-11_12-20-52 |
+| 1_lab1_setup_and_access/03_server_console_login_second.png | 2026-12-11_12-32-39 |
+| 1_lab1_setup_and_access/04_unzip_casefiles_into_AICS204_Lab.png | 2026-12-11_12-33-04 |
+| 1_lab1_setup_and_access/05_ls_AICS204_Lab_after_unzip.png | 2026-12-11_12-33-29 |
+| 1_lab1_setup_and_access/06_scp_casefiles_zip_server_to_kali.png | 2026-12-11_12-34-03 |
+| 1_lab1_setup_and_access/07_sha256_of_casefiles_zip_on_server.png | 2026-12-11_12-40-36 |
+| 1_lab1_setup_and_access/08_first_apt_install_attempt.png | 2026-12-11_12-45-33 |
+| 1_lab1_setup_and_access/09_dpkg_configure_and_apt_install.png | 2026-12-14_10-59-23 |
+| 1_lab1_setup_and_access/10_apt_install_already_newest.png | 2026-12-14_10-59-41 |
+| 1_lab1_setup_and_access/11_ffmpeg_version_6_1_1.png | 2026-12-14_10-59-54 |
+| 1_lab1_setup_and_access/12_exiftool_version.png | 2026-12-14_11-00-06 |
+| 1_lab1_setup_and_access/13_python_venv_and_pip_install.png | 2026-12-14_11-01-05 |
+| 1_lab1_setup_and_access/14_script_session_log_and_date_whoami.png | 2026-12-14_11-02-27 |
+| 1_lab1_setup_and_access/15_hash_inventory_and_csv.png | 2026-12-14_11-03-05 |
+| 1_lab1_setup_and_access/16_provenance_check_PASSED_and_manifest_hash.png | 2026-12-14_11-03-33 |
+| 1_lab1_setup_and_access/17_provenance_check_PASSED_second_view.png | 2026-12-14_11-03-44 |
+| 1_lab1_setup_and_access/18_chain_of_custody_commands.png | 2026-12-14_11-07-19 |
+| 1_lab1_setup_and_access/19_ssh_key_check_and_ssh_copy_id_from_kali.png | 2026-12-14_11-10-19 |
+| 1_lab1_setup_and_access/20_ss_loopback_only_127_0_0_1_8765.png | 2026-12-14_11-12-47 |
+| 1_lab1_setup_and_access/21_curl_fails_before_tunnel.png | 2026-12-14_11-13-41 |
+| 1_lab1_setup_and_access/22_status_server_running_and_first_log_line.png | 2026-12-14_11-13-55 |
+| 1_lab1_setup_and_access/23_ssh_L_tunnel_opened.png | 2026-12-14_11-16-50 |
+| 1_lab1_setup_and_access/24_curl_through_tunnel_from_kali.png | 2026-12-14_11-17-23 |
+| 1_lab1_setup_and_access/25_status_server_log_view_2.png | 2026-12-14_11-17-53 |
+| 1_lab1_setup_and_access/26_status_server_log_view_3.png | 2026-12-14_11-18-57 |
+| 2_lab2_image/01_exiftool_reference_and_edited.png | 2026-12-14_11-22-20 |
+| 2_lab2_image/02_image_triage_edited_3_607.png | 2026-12-14_11-22-37 |
+| 2_lab2_image/03_image_triage_jpeg_recompression_1_3119.png | 2026-12-14_11-22-50 |
+| 2_lab2_image/04_image_triage_contrast_adjustment_4_9614.png | 2026-12-14_11-23-32 |
+| 2_lab2_image/05_changed_pixel_bounding_boxes_command.png | 2026-12-14_11-25-58 |
+| 2_lab2_image/06_scp_of_results_attempt.png | 2026-12-14_11-27-04 |
+| 2_lab2_image/07_difference_map_edited.png | 2026-12-14_11-30-30 |
+| 2_lab2_image/08_ela_residual_edited.png | 2026-12-14_11-30-05 |
+| 2_lab2_image/09_difference_map_jpeg_recompression.png | 2026-12-14_11-30-50 |
+| 2_lab2_image/10_ela_residual_jpeg_recompression.png | 2026-12-14_11-30-43 |
+| 2_lab2_image/11_difference_map_contrast_adjustment.png | 2026-12-14_11-31-11 |
+| 2_lab2_image/12_ela_residual_contrast_adjustment.png | 2026-12-14_11-31-02 |
+| 3_lab3_audio_video/01_ffprobe_audio_spliced.png | 2026-12-14_11-41-14 |
+| 3_lab3_audio_video/02_audio_triage_run.png | 2026-12-14_11-42-04 |
+| 3_lab3_audio_video/03_audio_metrics_json_windows.png | 2026-12-14_11-43-14 |
+| 3_lab3_audio_video/04_audio_metrics_json_end.png | 2026-12-14_11-43-28 |
+| 3_lab3_audio_video/05_ffprobe_video_reference_part1.png | 2026-12-14_11-48-20 |
+| 3_lab3_audio_video/06_ffprobe_video_reference_part2.png | 2026-12-14_11-48-27 |
+| 3_lab3_audio_video/07_video_triage_35_of_36_frames.png | 2026-12-14_11-48-54 |
+| 3_lab3_audio_video/08_psnr_lowest_frames_16_17_18.png | 2026-12-14_11-49-26 |
+| 3_lab3_audio_video/09_generator_source_splice_and_frames_lines.png | 2026-12-14_11-51-08 |
+| 3_lab3_audio_video/10_mpdecimate_edited_video_33_frames.png | 2026-12-14_11-53-28 |
+| 3_lab3_audio_video/11_ffprobe_audio_reference_vs_spliced.png | 2026-12-15_11-58-43 |
+| 3_lab3_audio_video/12_ffprobe_video_and_mpdecimate_36_vs_33.png | 2026-12-15_12-00-05 |
+| 4_lab4_provenance_validation_tests/01_provenance_check_PASSED_before_tamper_test.png | 2026-12-14_11-56-19 |
+| 4_lab4_provenance_validation_tests/02_provenance_check_PASSED_and_tamper_folder.png | 2026-12-14_11-57-24 |
+| 4_lab4_provenance_validation_tests/03_detector_metrics_threshold_0_5.png | 2026-12-14_11-57-38 |
+| 4_lab4_provenance_validation_tests/04_detector_metrics_threshold_0_3.png | 2026-12-14_11-58-16 |
+| 4_lab4_provenance_validation_tests/05_detector_metrics_threshold_0_7.png | 2026-12-14_11-58-23 |
+| 4_lab4_provenance_validation_tests/06_tests_run_on_copy_lab_test.png | 2026-12-14_12-00-39 |
+| 4_lab4_provenance_validation_tests/07_regenerated_vs_original_hash_diff.png | 2026-12-14_12-03-50 |
+| 5_repo_evidence_15dec/01_vm_info_os_cpu_ram_disk_utc.png | 2026-12-15_12-11-20 |
+| 5_repo_evidence_15dec/02_chain_of_custody_rows.png | 2026-12-15_12-01-42 |
+| 5_repo_evidence_15dec/03_chain_of_custody_validated_11_rows.png | 2026-12-15_12-09-58 |
+| 5_repo_evidence_15dec/04_baseline_hashes_and_csv_clean_check.png | 2026-12-15_12-10-48 |
+| 5_repo_evidence_15dec/05_media_matrix_validated.png | 2026-12-15_12-01-04 |
+| 5_repo_evidence_15dec/06_evidence_checklist_ticked.png | 2026-12-15_12-12-15 |

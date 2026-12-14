@@ -1,0 +1,15 @@
+== OS ==
+Ubuntu 24.04.5 LTS
+6.8.0-155-generic
+== CPU ==
+2
+== RAM ==
+               total        used        free      shared  buff/cache   available
+Mem:           2.9Gi       352Mi       2.3Gi       1.1Mi       369Mi       2.6Gi
+== DISK ==
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   23G  6.2G   16G  29% /
+== TIME ==
+Tue Dec 15 09:11:14 AM UTC 2026
+Tue Dec 15 09:11:14 AM UTC 2026
+                Time zone: Etc/UTC (UTC, +0000)

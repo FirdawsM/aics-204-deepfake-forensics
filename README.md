@@ -1,45 +1,52 @@
-# ICDFA AICS-204 - Ubuntu Server Deepfake Forensics Laboratory
+# AICS-204 Deepfake Forensics Lab
 
-Start with the included Student Training Manual (PDF), not with these scripts.
+Student: Firdaws Alnuur. Case ID: AICS204-CASE01.
+Course: AICS-204 Generative AI Threats and Deepfake Forensics, International Cybersecurity and Digital Forensics Academy (ICDFA).
 
-## Safe lab scope
-All bundled media are clearly marked, synthetic examples created specifically for forensics practice. They do not depict real people, cloned voices or production deepfake classifiers. Use only approved media and obtain consent for any separately provided case material.
+All media in this repository are synthetic training files supplied by the Academy. They depict no real person, contain no speech and include no cloned voice or production deepfake.
 
-## Deployment overview
-1. Build an Ubuntu Server 24.04 LTS virtual machine (2+ vCPU, 4GB RAM, 30GB disk) on an isolated NAT/host-only network.
-2. From a separate Linux VM/workstation, SSH to the server and use `scp` to copy this ZIP (or the extracted folder) to the server.
-3. On the server install `openssh-server python3 python3-venv python3-pip ffmpeg unzip libimage-exiftool-perl`. Enable the SSH daemon and use SSH keys rather than passwords wherever possible.
-4. Create an isolated Python virtual environment and install `requirements.txt`.
-5. Run the four lab scripts and save outputs under `results/`.
-6. Start `python labtools/status_server.py` on the server and verify it from the workstation via `ssh -L 8765:127.0.0.1:8765`.
+## What I found
 
-## Server commands
-```bash
-sudo apt update
-sudo apt install -y openssh-server python3 python3-venv python3-pip ffmpeg unzip libimage-exiftool-perl
-sudo systemctl enable --now ssh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python labtools/generate_casefiles.py
-python labtools/hash_inventory.py
-python labtools/image_triage.py
-python labtools/audio_triage.py
-python labtools/video_triage.py
-python labtools/provenance_check.py
-python labtools/validation_metrics.py
-python -m unittest discover -s tests -v
-python labtools/status_server.py
-```
+- Image: the edited file differs from its reference in one box, (415,190) to (726,266), about 6% of the image. The harmless contrast control had a higher mean difference (4.9614) than the edit (3.607), so location separated the edit from the controls, not size.
+- Audio: windows from 1.5 s to 2.25 s differ, peak RMS 0.292973 at 1.75 s, and every other window is exactly 0.0. The splice is at about 1.55 to 2.07 s.
+- Video: frames 15 to 17 (counting from 0) differ, with PSNR of about 44 dB against 62 dB or higher elsewhere. The lab script reported 35 of 36 frames different because of encoding alone. mpdecimate leaves 33 of 36 frames on the edit and 36 of 36 on the reference.
+- Provenance: all 9 files match training_manifest.json, but the manifest is unsigned, so this proves integrity against the list only. Origin is not established. I make no claim that any file is AI-generated.
 
-## Workstation commands
-```bash
-ssh-keygen -t ed25519
-ssh-copy-id trainee@SERVER_PRIVATE_IP
-scp ICDFA_AICS204_Student_Lab_Package.zip trainee@SERVER_PRIVATE_IP:~/
-ssh -L 8765:127.0.0.1:8765 trainee@SERVER_PRIVATE_IP
-# Another workstation terminal
-curl http://127.0.0.1:8765/health
-```
+## Repository layout
 
-Never expose port 8765 to the internet. The server binds to loopback only. Do not open unnecessary network ports. Do not place credentials, personal data or unconsented media in a public GitHub repository.
+    casefiles/      Academy evidence files and training_manifest.json (unchanged)
+    labtools/       Academy lab scripts (unchanged)
+    tests/          Academy tests (see the warning below)
+    results/        Script outputs, plus my ffprobe and mpdecimate outputs and vm_info.txt
+    worksheets/     Completed chain of custody, media analysis matrix, findings and checklist
+    history/        Command history, session log and first hash baseline
+    screenshots/    Lab screenshots grouped by lab, with an index in screenshots/README.md
+    ACADEMY_README.md   The Academy's original README
+
+## How to check my work safely
+
+Do not run labtools/generate_casefiles.py or the test suite on the evidence folder. The generator rewrites the media and the manifest together, so a later hash check would pass even if the evidence had changed. Work on a copy:
+
+    cp -r casefiles labtools tests requirements.txt ~/lab_test/
+    cd ~/lab_test
+    python -m unittest discover -s tests -v
+
+To verify the real evidence instead, run this from the repository root:
+
+    python labtools/provenance_check.py
+
+## Notes on the records
+
+- history/command_history_lab1.txt and command_history_lab3.txt come from the same shell session and the later file repeats the earlier commands. There is no separate lab 2 or lab 4 history file. Those labs are covered by the screenshots and the saved outputs.
+- The command path used to copy the ZIP to the server was not captured in the logs. The server copy and the Kali copy have the same SHA-256 and size.
+- I regenerated the media on a copy: 7 of 9 files were byte-identical, but the two videos were not. My best explanation is the FFmpeg version (the supplied videos carry FFmpeg 7.1 tags and my server has 6.1.1). I did not test that explanation.
+- The server clock is on UTC and the Kali clock runs about five hours behind it, so I converted all times to WAT from the server's UTC readings.
+- Password login over SSH was left on because this is an isolated host-only lab.
+
+## Not in this repository on purpose
+
+Virtual environment, SSH keys and passwords, the temporary tamper-test file, the regenerated test copy, a leftover folder from my earlier AICS-203 lab, and the backup of the blank custody worksheet.
+
+## AI-use disclosure
+
+I used an AI assistant (Claude) for step-by-step lab guidance, extra checks, review of my written answers and drafting the report. I ran every command myself, the numbers come from my own runs, and I checked the text against my screenshots.
