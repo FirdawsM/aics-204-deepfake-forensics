@@ -43,10 +43,5 @@ To verify the real evidence instead, run this from the repository root:
 - The server clock is on UTC and the Kali clock runs about five hours behind it, so I converted all times to WAT from the server's UTC readings.
 - Password login over SSH was left on because this is an isolated host-only lab.
 
-## Not in this repository on purpose
 
-Virtual environment, SSH keys and passwords, the temporary tamper-test file, the regenerated test copy, a leftover folder from my earlier AICS-203 lab, and the backup of the blank custody worksheet.
 
-## AI-use disclosure
-
-I used an AI assistant (Claude) for step-by-step lab guidance, extra checks, review of my written answers and drafting the report. I ran every command myself, the numbers come from my own runs, and I checked the text against my screenshots.
